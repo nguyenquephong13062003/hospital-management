@@ -1,7 +1,10 @@
 package io.github.nguyenquephong13062003.hospitalmanagement.controllers;
 
+import io.github.nguyenquephong13062003.hospitalmanagement.models.dtos.requests.DoctorCreateRequestDTO;
+import io.github.nguyenquephong13062003.hospitalmanagement.models.dtos.requests.DoctorUpdateRequestDTO;
 import io.github.nguyenquephong13062003.hospitalmanagement.models.dtos.responses.DoctorResponseDTO;
 import io.github.nguyenquephong13062003.hospitalmanagement.models.dtos.wrappers.ApiResponse;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -56,7 +59,7 @@ import java.util.List;
  * </p>
  *
  * @author Nguyen Que Phong
- * @since 1.0.0
+ * @since 2.0.0
  */
 @RestController
 @RequestMapping("/api/v1/doctors")
@@ -76,7 +79,7 @@ public class DoctorController {
      * @return HTTP 200 containing a list of {@link DoctorResponseDTO}.
      *
      * @see #getDoctorById(Long)
-     * @see #createDoctor()
+     * @see #createDoctor(DoctorCreateRequestDTO)
      *
      * @since 1.0.0
      */
@@ -135,17 +138,22 @@ public class DoctorController {
      * <p><b>Endpoint:</b> /api/v1/doctors</p>
      *
      * <p>
-     * Request body validation will be introduced in Exercise 2.
+     * Creates a new doctor from the supplied request body.
+     * The request payload is validated using Hibernate Validation
+     * before being processed by the Service layer.
      * </p>
      *
-     * @return HTTP 201 containing the created {@link DoctorResponseDTO}.
+     * @param request request body containing doctor information.
+     * @return HTTP 201 containing the created doctor.
      *
-     * @see #updateDoctor(Long)
+     * @see #updateDoctor(Long,DoctorUpdateRequestDTO)
      *
-     * @since 1.0.0
+     * @since 2.0.0
      */
     @PostMapping
-    public ResponseEntity<ApiResponse<DoctorResponseDTO>> createDoctor() {
+    public ResponseEntity<ApiResponse<DoctorResponseDTO>> createDoctor(
+            @Valid @RequestBody DoctorCreateRequestDTO request
+    ) {
 
         DoctorResponseDTO doctor = DoctorResponseDTO.builder()
                 .id(1L)
@@ -171,16 +179,23 @@ public class DoctorController {
      * <p><b>HTTP Method:</b> PUT</p>
      * <p><b>Endpoint:</b> /api/v1/doctors/{id}</p>
      *
-     * @param id unique identifier of the doctor.
+     * <p>
+     * Updates the doctor identified by the supplied identifier.
+     * The request body is validated before processing.
+     * </p>
+     *
+     * @param id unique doctor identifier.
+     * @param request updated doctor information.
      * @return HTTP 200 containing the updated {@link DoctorResponseDTO}.
      *
-     * @see #createDoctor()
+     * @see #createDoctor(DoctorCreateRequestDTO)
      *
-     * @since 1.0.0
+     * @since 2.0.0
      */
     @PutMapping("/{id}")
     public ResponseEntity<ApiResponse<DoctorResponseDTO>> updateDoctor(
-            @PathVariable Long id
+            @PathVariable Long id,
+            @Valid @RequestBody DoctorUpdateRequestDTO request
     ) {
 
         DoctorResponseDTO doctor = DoctorResponseDTO.builder()
