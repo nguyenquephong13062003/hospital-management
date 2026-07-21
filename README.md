@@ -20,6 +20,20 @@
 
 ---
 
+## REST API
+
+### Doctor
+
+| Function       | Method   | URL                    |
+|----------------|----------|------------------------|
+| Doctor List    | GET      | `/api/v1/doctors`      |
+| Doctor Details | GET      | `/api/v1/doctors/{id}` |
+| Add Doctor     | POST     | `/api/v1/doctors`      |
+| Update Doctor  | PUT      | `/api/v1/doctors/{id}` |
+| Delete Doctor  | DELETE   | `/api/v1/doctors/{id}` |
+
+---
+
 ## 👨‍💻 Author
 
 |               |                                                                             |
