@@ -34,6 +34,17 @@
 
 ---
 
+## HTTP Status Codes
+
+| Situation                          | HTTP Status                   | Reason                               |
+|------------------------------------|-------------------------------|--------------------------------------|
+| Case 1 - Patient Name Blank        | **400 Bad Request**           | Missing required data in the request |
+| Case 2 - Record ID = 999 Not Found | **404 Not Found**             | Resource Does Not Exist              |
+| Case 3 - Database Crash            | **500 Internal Server Error** | Internal server error                |
+| Case 4 - Age = -5                  | **400 Bad Request**           | Invalid input data                   |
+
+---
+
 ## 👨‍💻 Author
 
 |               |                                                                             |
