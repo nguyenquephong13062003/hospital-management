@@ -69,14 +69,13 @@ import org.springframework.web.bind.annotation.*;
 public class DoctorController {
 
     /**
-     * Retrieves all doctors.
+     * Retrieves paged doctors.
      *
      * <p><b>HTTP Method:</b> GET</p>
      * <p><b>Endpoint:</b> /api/v1/doctors</p>
      *
      * <p>
-     * Returns all available doctors.
-     * Pagination and filtering may be added in future exercises.
+     * Returns Pagination of all available doctors.
      * </p>
      *
      * @return HTTP 200 containing a page of {@link DoctorResponseDTO}.
@@ -84,7 +83,7 @@ public class DoctorController {
      * @see #getDoctorById(Long)
      * @see #createDoctor(DoctorCreateRequestDTO)
      *
-     * @since 1.0.0
+     * @since 2.0.0
      */
     @GetMapping
     public ResponseEntity<ApiResponse<PageResponse<DoctorResponseDTO>>> getPagedDoctors() {
