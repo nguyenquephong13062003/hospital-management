@@ -87,7 +87,7 @@ public class DoctorController {
      * @since 1.0.0
      */
     @GetMapping
-    public ResponseEntity<ApiResponse<PageResponse<DoctorResponseDTO>>> getAllDoctors() {
+    public ResponseEntity<ApiResponse<PageResponse<DoctorResponseDTO>>> getPagedDoctors() {
 
         return ResponseEntity.ok(
                 ApiResponse.success(
