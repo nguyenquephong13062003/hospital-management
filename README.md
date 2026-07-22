@@ -32,6 +32,27 @@
 | Update Doctor  | PUT      | `/api/v1/doctors/{id}` |
 | Delete Doctor  | DELETE   | `/api/v1/doctors/{id}` |
 
+### 🏥 Patient
+| Function       | Method   | URL                    |
+|----------------|----------|------------------------|
+
+### 📅 Appointment
+
+| Function       | Method   | URL                    |
+|----------------|----------|------------------------|
+| Appointment List By Doctor   | GET      | `/api/v1/doctors/{doctorId}/appointments`      |
+
+### 💊 Prescription
+
+| Function       | Method   | URL                    |
+|----------------|----------|------------------------|
+| Prescription Details By Patient | GET      | `/api/v1/patients/{patientId}/prescriptions/{prescriptionId}` |
+| Add Prescription By Patient     | POST     | `/api/v1/patients/{patientId}/prescriptions`      |
+
+### 🩻 Medical Record
+| Function       | Method   | URL                    |
+|----------------|----------|------------------------|
+
 ---
 
 ## 📡 HTTP Status Codes
