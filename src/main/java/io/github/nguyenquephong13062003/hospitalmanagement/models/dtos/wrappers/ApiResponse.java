@@ -4,6 +4,12 @@ import lombok.*;
 
 import java.time.Instant;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+
+import io.github.nguyenquephong13062003.hospitalmanagement.models.dtos.responses.MetaResponse;
+import io.github.nguyenquephong13062003.hospitalmanagement.models.enums.ResponseStatus;
+
+
 /**
  * Generic wrapper for all REST API responses.
  *
@@ -36,8 +42,9 @@ import java.time.Instant;
  * @param <T> the type of the response payload.
  *
  * @author Nguyen Que Phong
- * @since 1.0.0
+ * @since 2.0.0
  */
+@JsonInclude(JsonInclude.Include.NON_NULL)
 @Getter
 @Setter
 @Builder
@@ -46,14 +53,14 @@ import java.time.Instant;
 public class ApiResponse<T> {
 
     /**
-     * Indicates whether the request was processed successfully.
+     * Response status.
      */
-    private boolean success;
+    private ResponseStatus status;
 
     /**
      * HTTP status code of the response.
      */
-    private int status;
+    private int code;
 
     /**
      * Human-readable message describing the response.
@@ -81,6 +88,11 @@ public class ApiResponse<T> {
     private String path;
 
     /**
+     * Additional response metadata.
+     */
+    private MetaResponse meta;
+
+    /**
      * Creates a successful API response.
      *
      * <p>
@@ -88,7 +100,7 @@ public class ApiResponse<T> {
      * specified HTTP status, message, response payload, and request path.
      * </p>
      *
-     * @param status  HTTP status code.
+     * @param code  HTTP status code.
      * @param message success message.
      * @param data    response payload.
      * @param path    requested API endpoint.
@@ -98,18 +110,54 @@ public class ApiResponse<T> {
      * @since 1.0.0
      */
     public static <T> ApiResponse<T> success(
-            int status,
+            int code,
             String message,
             T data,
             String path
     ) {
         return ApiResponse.<T>builder()
-                .success(true)
-                .status(status)
+                .status(ResponseStatus.SUCCESS)
+                .code(code)
                 .message(message)
                 .data(data)
                 .path(path)
                 .build();
     }
+
+    /**
+     * Creates a successful API response for page.
+     *
+     * <p>
+     * This factory method builds a success response for page with the
+     * specified HTTP status, message, response payload, request path, and meta.
+     * </p>
+     *
+     * @param code  HTTP status code.
+     * @param message success message.
+     * @param data    response payload.
+     * @param path    requested API endpoint.
+     * @param <T>     response payload type.
+     * @param meta    requested API metadata.
+     * @return a populated {@code ApiResponse} representing a successful request.
+     *
+     * @since 1.0.0
+     */
+    public static <T> ApiResponse<T> success(
+            int code,
+            String message,
+            T data,
+            String path,
+            MetaResponse meta
+    ) {
+        return ApiResponse.<T>builder()
+                .status(ResponseStatus.SUCCESS)
+                .code(code)
+                .message(message)
+                .data(data)
+                .path(path)
+                .meta(meta)
+                .build();
+    }
+
 
 }
