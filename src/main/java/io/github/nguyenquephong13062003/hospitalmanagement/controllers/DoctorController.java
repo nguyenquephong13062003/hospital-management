@@ -3,13 +3,16 @@ package io.github.nguyenquephong13062003.hospitalmanagement.controllers;
 import io.github.nguyenquephong13062003.hospitalmanagement.models.dtos.requests.DoctorCreateRequestDTO;
 import io.github.nguyenquephong13062003.hospitalmanagement.models.dtos.requests.DoctorUpdateRequestDTO;
 import io.github.nguyenquephong13062003.hospitalmanagement.models.dtos.responses.DoctorResponseDTO;
+import io.github.nguyenquephong13062003.hospitalmanagement.models.dtos.responses.MetaResponse;
 import io.github.nguyenquephong13062003.hospitalmanagement.models.dtos.wrappers.ApiResponse;
+import io.github.nguyenquephong13062003.hospitalmanagement.models.dtos.wrappers.PageResponse;
 import jakarta.validation.Valid;
+
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 /**
  * REST controller for managing Doctor resources.
@@ -76,7 +79,7 @@ public class DoctorController {
      * Pagination and filtering may be added in future exercises.
      * </p>
      *
-     * @return HTTP 200 containing a list of {@link DoctorResponseDTO}.
+     * @return HTTP 200 containing a page of {@link DoctorResponseDTO}.
      *
      * @see #getDoctorById(Long)
      * @see #createDoctor(DoctorCreateRequestDTO)
@@ -84,14 +87,32 @@ public class DoctorController {
      * @since 1.0.0
      */
     @GetMapping
-    public ResponseEntity<ApiResponse<List<DoctorResponseDTO>>> getAllDoctors() {
+    public ResponseEntity<ApiResponse<PageResponse<DoctorResponseDTO>>> getAllDoctors() {
 
         return ResponseEntity.ok(
                 ApiResponse.success(
                         200,
-                        "Successfully retrieved the list of doctors.",
-                        List.of(),
-                        "/api/v1/doctors"
+                        "Successfully retrieved the page of doctors.",
+                        PageResponse.<DoctorResponseDTO>builder()
+                                .items(List.of(
+                                        DoctorResponseDTO.builder()
+                                                .id(1L)
+                                                .firstName("John")
+                                                .lastName("Smith")
+                                                .specialization("Cardiology")
+                                                .build()
+                                ))
+                                .page(1)
+                                .size(10)
+                                .totalItems(1L)
+                                .totalPages(1)
+                                .isLast(true)
+                                .build(),
+                        "/api/v1/doctors",
+                        MetaResponse.builder()
+                                .totalElements(1)
+                                .currentPage(1)
+                                .build()
                 )
         );
     }
